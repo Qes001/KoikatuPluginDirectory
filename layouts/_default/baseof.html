@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-lang="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +12,10 @@
       try { saved = localStorage.getItem('qes-directory-theme'); } catch (e) {}
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      var lang = 'zh';
+      try { lang = localStorage.getItem('qes-directory-lang') || 'zh'; } catch (e) {}
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
     })();
   </script>
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
@@ -21,7 +25,7 @@
   <main id="app" class="container" tabindex="-1">{{ block "main" . }}{{ end }}</main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>{{ site.Title }} · 由 Hugo 生成</span>
+      <span data-zh="Qes插件目录 · 插件索引" data-en="Qes Plugin Directory · Index">Qes插件目录 · 插件索引</span>
       <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </footer>

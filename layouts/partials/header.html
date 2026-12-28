@@ -5,33 +5,38 @@
   {{ $cat := partial "plugin-category.html" . }}
   {{ $counts = merge $counts (dict $cat (add (index $counts $cat | default 0) 1)) }}
 {{ end }}
-{{ $currentLabel := "全部分类" }}
-{{ if $currentCat }}{{ $currentLabel = (partial "category-meta.html" $currentCat).name }}{{ end }}
+{{ $currentZh := "全部分类" }}
+{{ $currentEn := "All Categories" }}
+{{ if $currentCat }}
+  {{ $cm := partial "category-meta.html" $currentCat }}
+  {{ $currentZh = $cm.name }}
+  {{ $currentEn = $cm.nameEn }}
+{{ end }}
 
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{{ "/" | relURL }}" aria-label="Qes插件目录 首页">
       <span class="brand-mark" aria-hidden="true">Q</span>
       <span class="brand-text">
-        <strong>{{ site.Title }}</strong>
-        <small>Qes Plugin Directory</small>
+        <strong data-zh="Qes插件目录" data-en="Qes Plugin Directory">Qes插件目录</strong>
+        <small data-zh="Qes Plugin Directory" data-en="Plugin Catalog">Qes Plugin Directory</small>
       </span>
     </a>
 
     <div class="header-tools">
       <div class="category-wrap" id="categoryWrap">
-        <button class="tool-btn" id="categoryBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="选择插件分类">
+        <button class="tool-btn" id="categoryBtn" type="button" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="selectCategory">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-          <span id="categoryLabel">{{ $currentLabel }}</span>
+          <span id="categoryLabel" data-zh="{{ $currentZh }}" data-en="{{ $currentEn }}">{{ $currentZh }}</span>
           <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="category-menu" id="categoryMenu" role="listbox" aria-label="插件分类" hidden>
           <a class="category-option{{ if not $currentCat }} is-active{{ end }}" href="{{ "/" | relURL }}">
-            <span>全部分类</span><span class="count">{{ site.RegularPages | len }}</span>
+            <span data-zh="全部分类" data-en="All Categories">全部分类</span><span class="count">{{ site.RegularPages | len }}</span>
           </a>
           {{ range hugo.Data.categories.categories }}
             <a class="category-option{{ if eq $currentCat .id }} is-active{{ end }}" href="{{ (printf "/categories/%s/" .id) | relURL }}">
-              <span>{{ .icon }} {{ .name }}</span><span class="count">{{ index $counts .id | default 0 }}</span>
+              <span>{{ .icon }} <span data-zh="{{ .name }}" data-en="{{ .nameEn }}">{{ .name }}</span></span><span class="count">{{ index $counts .id | default 0 }}</span>
             </a>
           {{ end }}
         </div>
@@ -39,11 +44,15 @@
 
       <label class="search-box" for="searchInput">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="searchInput" type="search" placeholder="搜索插件、标签…" autocomplete="off" aria-label="搜索插件">
+        <input id="searchInput" type="search" placeholder="搜索插件、标签…" autocomplete="off" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder">
         <kbd class="search-kbd" aria-hidden="true">/</kbd>
       </label>
 
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+      <button class="lang-btn" id="langToggle" type="button" aria-label="切换语言" data-i18n-aria="switchLanguage" title="切换语言 / Switch language">
+        <span class="lang-zh">中</span><span class="lang-sep">/</span><span class="lang-en">EN</span>
+      </button>
+
+      <button class="icon-btn" id="themeToggle" type="button" data-i18n-aria="themeToggle" data-i18n-title="themeToggle" aria-label="切换明暗主题" title="切换明暗主题">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       </button>

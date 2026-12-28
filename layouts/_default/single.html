@@ -16,20 +16,20 @@
 {{ $related = first 2 $related }}
 
 <article class="detail">
-  <a class="back-link" href="{{ "/" | relURL }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 返回插件目录</a>
+  <a class="back-link" href="{{ "/" | relURL }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> <span data-i18n="backToDirectory">返回插件目录</span></a>
 
   <header class="post-header">
     <div class="post-kicker">
-      <a class="post-category" href="{{ (printf "/categories/%s/" $catID) | relURL }}">{{ $cat.icon }} {{ $cat.name }}</a>
+      <a class="post-category" href="{{ (printf "/categories/%s/" $catID) | relURL }}">{{ $cat.icon }} <span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></a>
       {{ range .Params.games }}<span class="game-badge">{{ . }}</span>{{ end }}
     </div>
     <h1>{{ .Title }}</h1>
     {{ with .Params.subtitle }}<p class="post-subtitle">{{ . }}</p>{{ end }}
     <div class="post-meta">
-      <span>版本 <strong>{{ .Params.version | default "—" }}</strong></span>
-      <span>作者 <strong>{{ .Params.author | default "—" }}</strong></span>
-      <span>更新 <strong>{{ $updated }}</strong></span>
-      <span>支持 <strong>{{ delimit (.Params.games | default slice) " / " }}</strong></span>
+      <span><span data-i18n="version">版本</span> <strong>{{ .Params.version | default "—" }}</strong></span>
+      <span><span data-i18n="author">作者</span> <strong>{{ .Params.author | default "—" }}</strong></span>
+      <span><span data-i18n="updated">更新</span> <strong>{{ $updated }}</strong></span>
+      <span><span data-i18n="platforms">支持</span> <strong>{{ delimit (.Params.games | default slice) " / " }}</strong></span>
     </div>
     {{ with .Params.tags }}
     <div class="post-tags">{{ range . }}<span class="tag"># {{ . }}</span>{{ end }}</div>
@@ -39,10 +39,10 @@
   {{ if or .Params.download .Params.source }}
   <div class="post-actions">
     {{ with .Params.download }}{{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}
-      <a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> 下载插件</a>
+      <a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> <span data-i18n="download">下载插件</span></a>
     {{ end }}{{ end }}
     {{ with .Params.source }}{{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}
-      <a class="btn" href="{{ . }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1-1"/></svg> 项目主页</a>
+      <a class="btn" href="{{ . }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1-1"/></svg> <span data-i18n="projectPage">项目主页</span></a>
     {{ end }}{{ end }}
   </div>
   {{ end }}
@@ -51,7 +51,7 @@
 
   {{ with $related }}
   <section class="related-section">
-    <h2>相关插件</h2>
+    <h2 data-i18n="relatedPlugins">相关插件</h2>
     <div class="related-grid">
       {{ range . }}
       <a class="related-item" href="{{ .RelPermalink }}">

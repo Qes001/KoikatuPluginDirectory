@@ -1,5 +1,5 @@
 {{ $id := . }}
-{{ $meta := dict "id" "other" "name" "其他" "icon" "📦" "hue" 220 }}
+{{ $meta := dict "id" "other" "name" "其他" "nameEn" "Other" "icon" "📦" "hue" 220 }}
 {{ range hugo.Data.categories.categories }}
   {{ if eq .id $id }}{{ $meta = . }}{{ end }}
 {{ end }}

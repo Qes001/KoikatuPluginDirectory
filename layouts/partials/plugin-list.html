@@ -5,26 +5,24 @@
 {{ if eq .Data.Singular "category" }}{{ $catID = .Data.Term }}{{ end }}
 
 <section class="page-intro">
-  <div class="eyebrow">{{ if .IsHome }}Plugin Directory{{ else }}Category{{ end }}</div>
+  <div class="eyebrow" data-i18n="eyebrow">Plugin Directory</div>
   {{ if .IsHome }}
-    <h1>{{ site.Title }}</h1>
-    <p>收录 {{ $total }} 个插件 · 按分类浏览、搜索或查看详细说明</p>
+    <h1 data-zh="Qes插件目录" data-en="Qes Plugin Directory">Qes插件目录</h1>
+    <p data-i18n="homeIntro" data-count="{{ $total }}">收录 {{ $total }} 个插件 · 按分类浏览、搜索或查看详细说明</p>
   {{ else if $catID }}
     {{ $cat := partial "category-meta.html" $catID }}
-    <h1>{{ $cat.icon }} {{ $cat.name }}</h1>
-    <p>该分类下共 {{ $total }} 个插件</p>
+    <h1>{{ $cat.icon }} <span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></h1>
+    <p data-i18n="categoryIntro" data-count="{{ $total }}">该分类下共 {{ $total }} 个插件</p>
   {{ else }}
     <h1>{{ .Title }}</h1>
-    <p>共 {{ $total }} 个插件</p>
+    <p data-i18n="sectionIntro" data-count="{{ $total }}">共 {{ $total }} 个插件</p>
   {{ end }}
 </section>
 
 <div class="result-bar">
-  <span>
-    共找到 <strong>{{ $total }}</strong> 个插件{{ if gt $paginator.TotalPages 1 }} · 第 {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} 页{{ end }}
-  </span>
+  <span data-i18n="resultCount" data-count="{{ $total }}">共找到 <strong>{{ $total }}</strong> 个插件</span>
   {{ if $catID }}
-    <a class="clear-filters" href="{{ "/" | relURL }}">查看全部分类</a>
+    <a class="clear-filters" href="{{ "/" | relURL }}" data-i18n="viewAll">查看全部分类</a>
   {{ end }}
 </div>
 
@@ -40,7 +38,7 @@
 {{- $cid := partial "plugin-category.html" . -}}
 {{- $cm := partial "category-meta.html" $cid -}}
 {{- $card := partial "card.html" . -}}
-{{- $haystack := printf "%s %s %s" .Title $cm.name $cid -}}
+{{- $haystack := printf "%s %s %s %s %s" .Title $cm.name $cm.nameEn $cid .File.ContentBaseName -}}
 {{- with .Params.subtitle }}{{- $haystack = printf "%s %s" $haystack . -}}{{ end -}}
 {{- with .Params.summary }}{{- $haystack = printf "%s %s" $haystack . -}}{{ end -}}
 {{- with .Params.author }}{{- $haystack = printf "%s %s" $haystack . -}}{{ end -}}
