@@ -1,0 +1,56 @@
+{{ $paginator := .Paginator }}
+{{ $pages := $paginator.Pages }}
+{{ $total := $paginator.TotalNumberOfElements }}
+{{ $catID := "" }}
+{{ if eq .Data.Singular "category" }}{{ $catID = .Data.Term }}{{ end }}
+
+<section class="page-intro">
+  <div class="eyebrow">{{ if .IsHome }}Plugin Directory{{ else }}Category{{ end }}</div>
+  {{ if .IsHome }}
+    <h1>{{ site.Title }}</h1>
+    <p>收录 {{ $total }} 个插件 · 按分类浏览、搜索或查看详细说明</p>
+  {{ else if $catID }}
+    {{ $cat := partial "category-meta.html" $catID }}
+    <h1>{{ $cat.icon }} {{ $cat.name }}</h1>
+    <p>该分类下共 {{ $total }} 个插件</p>
+  {{ else }}
+    <h1>{{ .Title }}</h1>
+    <p>共 {{ $total }} 个插件</p>
+  {{ end }}
+</section>
+
+<div class="result-bar">
+  <span>
+    共找到 <strong>{{ $total }}</strong> 个插件{{ if gt $paginator.TotalPages 1 }} · 第 {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} 页{{ end }}
+  </span>
+  {{ if $catID }}
+    <a class="clear-filters" href="{{ "/" | relURL }}">查看全部分类</a>
+  {{ end }}
+</div>
+
+<div class="plugin-grid" id="pluginGrid">
+  {{ range $pages }}{{ partial "card.html" . }}{{ end }}
+</div>
+
+<div id="paginationSlot">{{ partial "pagination.html" . }}</div>
+
+{{ $homeURL := "/" | relURL }}
+{{ $indexItems := slice }}
+{{ range site.RegularPages }}
+{{- $cid := partial "plugin-category.html" . -}}
+{{- $cm := partial "category-meta.html" $cid -}}
+{{- $card := partial "card.html" . -}}
+{{- $haystack := printf "%s %s %s" .Title $cm.name $cid -}}
+{{- with .Params.subtitle }}{{- $haystack = printf "%s %s" $haystack . -}}{{ end -}}
+{{- with .Params.summary }}{{- $haystack = printf "%s %s" $haystack . -}}{{ end -}}
+{{- with .Params.author }}{{- $haystack = printf "%s %s" $haystack . -}}{{ end -}}
+{{- with .Params.tags }}{{- $haystack = printf "%s %s" $haystack (delimit . " ") -}}{{ end -}}
+{{- with .Params.games }}{{- $haystack = printf "%s %s" $haystack (delimit . " ") -}}{{ end -}}
+{{- $indexItems = append (dict
+  "id" .File.ContentBaseName
+  "category" $cid
+  "card" (printf "%s" $card)
+  "search" $haystack
+) $indexItems -}}
+{{ end }}
+<script id="plugin-index" type="application/json" data-category="{{ $catID }}" data-home="{{ $homeURL }}">{{ $indexItems | jsonify | safeJS }}</script>

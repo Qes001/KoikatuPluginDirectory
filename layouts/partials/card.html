@@ -1,0 +1,24 @@
+{{ $p := . }}
+{{ $catID := partial "plugin-category.html" $p }}
+{{ $cat := partial "category-meta.html" $catID }}
+{{ $icon := $cat.icon }}
+{{ with $p.Params.icon }}{{ $icon = . }}{{ end }}
+{{ $summary := $p.Params.summary | default $p.Summary }}
+{{ $updated := $p.Params.updated | default ($p.Date.Format "2006-01-02") }}
+
+<article class="card" style="--hue:{{ $cat.hue }}">
+  <div class="card-cover">
+    <span class="badge">{{ $cat.icon }} {{ $cat.name }}</span>
+    <div class="badge-group">{{ range $p.Params.games }}<span class="game-badge">{{ . }}</span>{{ end }}</div>
+    <span class="card-icon" aria-hidden="true">{{ $icon }}</span>
+  </div>
+  <div class="card-body">
+    <h2 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    <p class="card-summary">{{ $summary }}</p>
+    <div class="card-tags">{{ with $p.Params.tags }}{{ range first 4 . }}<span class="tag">{{ . }}</span>{{ end }}{{ end }}</div>
+    <div class="card-footer">
+      <div class="card-meta"><span>v{{ $p.Params.version | default "—" }}</span><span>{{ $updated }}</span></div>
+      <a class="card-more" href="{{ $p.RelPermalink }}">查看详情 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</article>

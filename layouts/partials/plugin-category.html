@@ -1,0 +1,9 @@
+{{ $cat := "other" }}
+{{ with .Params.categories }}
+  {{ if reflect.IsSlice . }}
+    {{ with index . 0 }}{{ $cat = . }}{{ end }}
+  {{ else }}
+    {{ $cat = . }}
+  {{ end }}
+{{ end }}
+{{ return $cat }}

@@ -1,0 +1,31 @@
+{{ $p := .Paginator }}
+{{ if gt $p.TotalPages 1 }}
+<nav class="pagination" aria-label="分页">
+  {{ if $p.HasPrev }}
+    <a class="page-btn" href="{{ $p.Prev.URL | relURL }}" aria-label="上一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+  {{ else }}
+    <button class="page-btn" type="button" disabled aria-label="上一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  {{ end }}
+
+  {{ $firstURL := $p.First.URL }}
+  {{ range $n := seq 1 $p.TotalPages }}
+    {{ if eq $n $p.PageNumber }}
+      <span class="page-btn is-current" aria-current="page">{{ $n }}</span>
+    {{ else if eq $n 1 }}
+      <a class="page-btn" href="{{ $firstURL | relURL }}">1</a>
+    {{ else }}
+      <a class="page-btn" href="{{ (printf "%spage/%d/" $firstURL $n) | relURL }}">{{ $n }}</a>
+    {{ end }}
+  {{ end }}
+
+  {{ if $p.HasNext }}
+    <a class="page-btn" href="{{ $p.Next.URL | relURL }}" aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+  {{ else }}
+    <button class="page-btn" type="button" disabled aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  {{ end }}
+</nav>
+{{ else }}
+<nav class="pagination" aria-label="分页">
+  <span class="page-btn is-current" aria-current="page">1</span>
+</nav>
+{{ end }}

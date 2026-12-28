@@ -1,0 +1,17 @@
+baseURL = "https://qes001.github.io/KoikatuPluginDirectory/"
+title = "Qes插件目录"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 20
+
+[taxonomies]
+  category = "categories"
+
+[params]
+  description = "Qes 插件目录 —— 插件索引、更新记录与使用说明"
+  github = "https://github.com/Qes001"
+  mainSections = ["plugins"]
+
+[outputs]
+  home = ["HTML", "JSON"]

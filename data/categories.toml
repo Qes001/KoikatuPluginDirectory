@@ -1,0 +1,41 @@
+[[categories]]
+id = "graphics"
+name = "画面与渲染"
+icon = "🎨"
+hue = 255
+weight = 10
+
+[[categories]]
+id = "studio"
+name = "工作室"
+icon = "🎬"
+hue = 200
+weight = 20
+
+[[categories]]
+id = "character"
+name = "人物与外观"
+icon = "✨"
+hue = 330
+weight = 30
+
+[[categories]]
+id = "utility"
+name = "便利工具"
+icon = "🧰"
+hue = 160
+weight = 40
+
+[[categories]]
+id = "system"
+name = "系统与优化"
+icon = "⚙️"
+hue = 30
+weight = 50
+
+[[categories]]
+id = "other"
+name = "其他"
+icon = "📦"
+hue = 220
+weight = 60

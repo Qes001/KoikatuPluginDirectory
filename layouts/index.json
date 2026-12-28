@@ -1,0 +1,16 @@
+{{- $items := slice -}}
+{{- range site.RegularPages -}}
+  {{- $cid := partial "plugin-category.html" . -}}
+  {{- $items = append (dict
+    "id" .File.ContentBaseName
+    "title" .Title
+    "url" .RelPermalink
+    "category" $cid
+    "summary" (.Params.summary | default "")
+    "tags" (.Params.tags | default slice)
+    "version" (.Params.version | default "")
+    "updated" (.Params.updated | default (.Date.Format "2006-01-02"))
+    "games" (.Params.games | default slice)
+  ) $items -}}
+{{- end -}}
+{{- $items | jsonify -}}
