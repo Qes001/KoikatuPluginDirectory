@@ -5,7 +5,6 @@
 {{ if eq .Data.Singular "category" }}{{ $catID = .Data.Term }}{{ end }}
 
 <section class="page-intro">
-  <div class="eyebrow" data-i18n="eyebrow">Plugin Directory</div>
   {{ if .IsHome }}
     <h1 data-zh="Qes插件目录" data-en="Qes Plugin Directory">Qes插件目录</h1>
     <p data-i18n="homeIntro" data-count="{{ $total }}">收录 {{ $total }} 个插件 · 按分类浏览、搜索或查看详细说明</p>
