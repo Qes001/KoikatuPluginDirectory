@@ -5,9 +5,6 @@
   const input = document.getElementById('searchInput');
   const themeToggle = document.getElementById('themeToggle');
   const langToggle = document.getElementById('langToggle');
-  const categoryBtn = document.getElementById('categoryBtn');
-  const categoryMenu = document.getElementById('categoryMenu');
-  const categoryWrap = document.getElementById('categoryWrap');
   const indexNode = document.getElementById('plugin-index');
   const grid = document.getElementById('pluginGrid');
   const paginationSlot = document.getElementById('paginationSlot');
@@ -272,26 +269,7 @@
     });
   }
 
-  function closeCategoryMenu() {
-    if (!categoryMenu || !categoryBtn) return;
-    categoryMenu.hidden = true;
-    categoryBtn.setAttribute('aria-expanded', 'false');
-  }
-
-  if (categoryBtn && categoryMenu) {
-    categoryBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      const open = categoryMenu.hidden;
-      categoryMenu.hidden = !open;
-      categoryBtn.setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('click', function (e) {
-      if (categoryWrap && !categoryWrap.contains(e.target)) closeCategoryMenu();
-    });
-  }
-
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeCategoryMenu();
     if (e.key === '/' && input && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) {
       e.preventDefault();
       input.focus();
