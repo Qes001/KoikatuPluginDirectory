@@ -1,0 +1,6 @@
+<div class="post-gallery">
+{{ range split (.Get 0) "," }}
+  {{ $p := trim . " " }}
+  <figure class="post-figure"><img src="{{ $p | relURL }}" alt="{{ $p | replaceRE "^.*/" "" }}" loading="lazy"></figure>
+{{ end }}
+</div>

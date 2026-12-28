@@ -28,6 +28,8 @@ summary: "BepInEx 插件，用于在游戏内更方便地浏览与管理 SD 卡�
 
 SD 卡管理器（Koikatu-SceneBrowser）是一个 BepInEx 插件，用于在 Koikatsu / Koikatsu Sunshine 的 CharaStudio 中浏览、搜索和管理 SD 卡里的场景卡。插件使用原生全屏式界面，不需要退出游戏再到文件夹中逐个查看。
 
+{{< img "images/scene-browser/ui-grid.png" "SD Scene Browser v1.4 卡片网格界面" >}}
+
 ## 功能
 
 - 在游戏内直接查看 SD 卡场景缩略图与详细信息

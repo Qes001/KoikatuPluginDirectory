@@ -34,6 +34,8 @@ summary: "Koikatu / KKS zipmod 热重载插件。覆盖 unity3d 后即可重载�
 
 HotReload 可以在游戏运行中释放并重载 zipmod 的 `.unity3d` 文件，不需要重启游戏。覆盖新的 bundle 后，插件会重新注册资源并刷新场上角色的衣服、饰品或头发。
 
+{{< img "images/hot-reload/window.png" "HotReload 主窗口" >}}
+
 ## 支持环境
 
 | 附件 | 适用环境 |
@@ -64,6 +66,8 @@ BepInEx/hotreload/HotReload.Payload.dll
 2. 不确定 guid 时，可点右侧“搜”，按 guid 或 zipmod 文件名搜索。
 3. 点“释放”，把新的 `xxx.unity3d` 覆盖进 zipmod，再点“重载”。
 4. 角色部件会自动重建，无需重新读取角色卡。
+
+{{< img "images/hot-reload/window2.png" "guid / zipmod 文件名搜索" >}}
 
 插件还支持自定义快捷键、启动后新增 zipmod 的检索、表格 / manifest 刷新，以及本机 HTTP 接口。
 

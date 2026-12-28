@@ -61,6 +61,8 @@ ChaAlphaMask 用于给角色的服装部件添加身体遮罩，隐藏指定的�
 
 ## 卡片内遮罩使用
 
+{{< img "images/cha-alpha-mask/mask-window.png" "角色 Alpha 遮罩窗口" >}}
+
 1. 进入捏人界面，在右侧 Control Panel 底部勾选“Alpha 遮罩窗口”，或按 `F5`。
 2. 在对应服装槽位点“导入”，选择黑底 + 纯红的遮罩 PNG；推荐尺寸为 `512×512`。
 3. 纯红区域表示要隐藏的身体部位，其余区域保持黑色。
@@ -68,6 +70,14 @@ ChaAlphaMask 用于给角色的服装部件添加身体遮罩，隐藏指定的�
 5. 保存角色卡或服装卡，遮罩会随卡片保存。
 
 默认导出目录为游戏根目录的 `UserData\Overlays`，配置文件位于 `BepInEx/config/nakay.kk.ChaAlphaMask.cfg`。
+
+### ボディマスク 开关效果
+
+同一件衣服、同一张遮罩，只切换服装栏的 `ボディマスク` 复选框：关闭时遮罩不生效，原本要被遮住的身体部位会露出来；勾选后按遮罩隐藏对应部位。
+
+{{< img "images/cha-alpha-mask/body-mask-off.png" "ボディマスク 关闭" >}}
+
+{{< img "images/cha-alpha-mask/body-mask-on.png" "ボディマスク 开启" >}}
 
 ## 更新记录
 

@@ -1,0 +1,4 @@
+<figure class="post-figure">
+  <img src="{{ .Get 0 | relURL }}" alt="{{ .Get 1 | default "" }}" loading="lazy">
+  {{ with .Get 2 }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

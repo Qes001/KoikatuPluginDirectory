@@ -47,6 +47,8 @@ summary: "11 个 PBR 着色器，按材质类型覆盖 KK / KKS 角色身上会�
 | DWPBRGem | 宝石、水晶、钻石 | 三通道色散折射 + 内部刻面反射 |
 | DWPBRStockings | 连裤袜、长筒袜、网袜 | 光学厚度吸收 + 纱线丝光 + 破洞遮罩 |
 
+{{< gallery "images/dw-pbr/DWPBRSkin.png, images/dw-pbr/DWPBRClothes.png, images/dw-pbr/DWPBRHair.png, images/dw-pbr/DWPBREye.png, images/dw-pbr/DWPBRMetal.png, images/dw-pbr/DWPBRGlass.png, images/dw-pbr/DWPBRGem.png, images/dw-pbr/DWPBRStockings.png" >}}
+
 ## 安装
 
 ```text
