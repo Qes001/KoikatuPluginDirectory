@@ -6,13 +6,17 @@ updated: 2026-12-19
 categories: ["system"]
 tags: ["BepInEx", "Sideloader", "启动加速", "性能", "KK"]
 icon: "⚡"
+version: "1.0.0"
+latestVersion: "v1.0.0"
 games: ["KK"]
-download: "https://qes001.github.io/KoikatuPluginDirectory/downloads/00_KK_SideloaderFastLoad.dll"
+author: "Qes"
+download: "https://github.com/Qes001/KoikatuPluginDirectory/releases/download/v1.0.0/00_KK_SideloaderFastLoad.dll"
+source: "https://github.com/Qes001/KoikatuPluginDirectory"
 proxyPrefix: "https://gh-proxy.org/"
 files:
   - name: "00_KK_SideloaderFastLoad.dll"
     label: "独立插件"
-    url: "https://qes001.github.io/KoikatuPluginDirectory/downloads/00_KK_SideloaderFastLoad.dll"
+    url: "https://github.com/Qes001/KoikatuPluginDirectory/releases/download/v1.0.0/00_KK_SideloaderFastLoad.dll"
 highlights:
   - "解决 KK mod 太多导致的启动与捏人界面载入慢"
   - "CPU 线程越多越快，最高支持 64 线程"
