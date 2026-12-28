@@ -318,6 +318,27 @@ html[data-lang="en"] .lang-zh { opacity: .45; }
   animation: fadeUp .55s .08s var(--ease) both;
 }
 .result-bar strong { color: var(--accent); font-weight: 700; }
+.sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sort-control select {
+  padding: 6px 28px 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.sort-control select:hover,
+.sort-control select:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
 .clear-filters { border: 0; background: none; padding: 0; color: var(--accent); font-size: 13px; font-weight: 600; transition: opacity .2s; }
 .clear-filters:hover { text-decoration: underline; opacity: .8; }
 

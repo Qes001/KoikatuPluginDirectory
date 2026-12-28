@@ -19,6 +19,13 @@
 
 <div class="result-bar">
   <span data-i18n="resultCount" data-count="{{ $total }}">共找到 <strong>{{ $total }}</strong> 个插件</span>
+  <label class="sort-control">
+    <span data-i18n="sortBy">更新时间</span>
+    <select id="sortSelect" data-i18n-aria="sortDirection">
+      <option value="desc" data-i18n="sortNewest">时间反向（新→旧）</option>
+      <option value="asc" data-i18n="sortOldest">时间正向（旧→新）</option>
+    </select>
+  </label>
   {{ if $catID }}
     <a class="clear-filters" href="{{ site.BaseURL }}" data-i18n="viewAll">查看全部分类</a>
   {{ end }}
@@ -36,6 +43,8 @@
 {{- $cid := partial "plugin-category.html" . -}}
 {{- $cm := partial "category-meta.html" $cid -}}
 {{- $card := partial "card.html" . -}}
+{{- $updatedKey := .Date.Format "2006-01-02" -}}
+{{- with .Params.updated }}{{- $updatedKey = time.Format "2006-01-02" . -}}{{ end -}}
 {{- $haystack := printf "%s %s %s %s %s" .Title $cm.name $cm.nameEn $cid .File.ContentBaseName -}}
 {{- with .Params.subtitle }}{{- $haystack = printf "%s %s" $haystack . -}}{{ end -}}
 {{- with .Params.summary }}{{- $haystack = printf "%s %s" $haystack . -}}{{ end -}}
@@ -45,6 +54,7 @@
 {{- $indexItems = append (dict
   "id" .File.ContentBaseName
   "category" $cid
+  "updated" $updatedKey
   "card" (printf "%s" $card)
   "search" $haystack
 ) $indexItems -}}

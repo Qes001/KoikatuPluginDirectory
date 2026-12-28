@@ -12,6 +12,7 @@
   const grid = document.getElementById('pluginGrid');
   const paginationSlot = document.getElementById('paginationSlot');
   const resultBar = document.querySelector('.result-bar span');
+  const sortSelect = document.getElementById('sortSelect');
 
   const initialGrid = grid ? grid.innerHTML : '';
   const initialPagination = paginationSlot ? paginationSlot.innerHTML : '';
@@ -60,6 +61,10 @@
       resultCount: function (el) { return '共找到 <strong>' + el.dataset.count + '</strong> 个插件'; },
       resultQuery: function (el) { return ' · 搜索：“' + escapeHtml(el.dataset.query) + '”'; },
       resultPages: function (el) { return ' · 第 ' + el.dataset.page + ' / ' + el.dataset.total + ' 页'; },
+      sortBy: '更新时间',
+      sortDirection: '选择更新时间排序方向',
+      sortNewest: '时间反向（新→旧）',
+      sortOldest: '时间正向（旧→新）',
       emptyTitle: '没有找到匹配的插件',
       emptyDesc: '换个关键词，或清除搜索框试试。',
       backToDirectory: '返回插件目录',
@@ -104,6 +109,10 @@
       },
       resultQuery: function (el) { return ' · Search: “' + escapeHtml(el.dataset.query) + '”'; },
       resultPages: function (el) { return ' · Page ' + el.dataset.page + ' / ' + el.dataset.total; },
+      sortBy: 'Updated',
+      sortDirection: 'Choose update date sort order',
+      sortNewest: 'Newest first',
+      sortOldest: 'Oldest first',
       emptyTitle: 'No matching plugins',
       emptyDesc: 'Try another keyword or clear the search box.',
       backToDirectory: 'Back to directory',
@@ -164,6 +173,11 @@
       if (activeCategory && item.category !== activeCategory) return false;
       return !q || String(item.search || '').toLowerCase().includes(q);
     });
+    const direction = sortSelect ? sortSelect.value : 'desc';
+    matched.sort(function (a, b) {
+      const diff = String(a.updated || '').localeCompare(String(b.updated || ''));
+      return direction === 'asc' ? diff : -diff;
+    });
     const totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
     currentPage = Math.min(Math.max(1, currentPage), totalPages);
     const slice = matched.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
@@ -190,6 +204,13 @@
       if (initialResultCount !== null) resultBar.setAttribute('data-count', initialResultCount);
       resultBar.innerHTML = initialResult;
     }
+
+    if (sortSelect) {
+      sortSelect.addEventListener('change', function () {
+        currentPage = 1;
+        renderResults(input ? input.value : '');
+      });
+    }
     currentPage = 1;
     applyLanguage();
   }
@@ -199,8 +220,7 @@
       const query = input.value.trim();
       if (indexNode) {
         currentPage = 1;
-        if (query) renderResults(query);
-        else resetResults();
+        renderResults(query);
       } else if (query) {
         window.location.href = homeURL + '?q=' + encodeURIComponent(query);
       }
@@ -213,6 +233,8 @@
     input.value = initialQuery;
     currentPage = 1;
     renderResults(initialQuery);
+  } else if (indexNode && sortSelect) {
+    renderResults('');
   } else {
     applyLanguage();
   }
