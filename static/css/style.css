@@ -375,69 +375,48 @@ html[data-lang="en"] .lang-zh { opacity: .45; }
   box-shadow: var(--shadow-md);
 }
 
-.card-cover {
-  position: relative;
-  height: 128px;
-  padding: 14px 16px;
+.card-head {
   display: flex;
   align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.card-labels {
+  display: flex;
+  align-items: center;
   justify-content: flex-end;
-  overflow: hidden;
-  background: linear-gradient(135deg, hsl(var(--hue, 240) 78% 92%), hsl(calc(var(--hue, 240) + 32) 72% 83%));
-}
-html[data-theme="dark"] .card-cover {
-  background: linear-gradient(135deg, hsl(var(--hue, 240) 34% 25%), hsl(calc(var(--hue, 240) + 32) 38% 17%));
-}
-.card-cover::before {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .42) 48%, transparent 72%);
-  transform: translateX(-130%);
-  transition: transform .75s var(--ease);
-  z-index: 1;
-}
-.card:hover .card-cover::before { transform: translateX(130%); }
-.card-cover::after {
-  content: "";
-  position: absolute;
-  right: -26px; bottom: -56px;
-  width: 160px; height: 160px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .28);
-  transition: transform .5s var(--ease);
-}
-html[data-theme="dark"] .card-cover::after { background: rgba(255, 255, 255, .05); }
-.card:hover .card-cover::after { transform: scale(1.15); }
-.cover-labels {
-  position: relative; z-index: 3;
-  display: flex; align-items: center; justify-content: flex-end;
-  gap: 6px; flex-wrap: wrap;
-  max-width: 100%;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: none;
+  max-width: 55%;
 }
 .badge {
-  position: relative; z-index: 3;
   display: inline-flex; align-items: center; gap: 3px;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .85);
-  color: hsl(var(--hue, 240) 48% 30%);
+  background: hsl(var(--hue, 240) 65% 94%);
+  color: hsl(var(--hue, 240) 45% 32%);
   font-size: 11px; font-weight: 700;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
-  backdrop-filter: blur(4px);
+  white-space: nowrap;
 }
-html[data-theme="dark"] .badge { background: rgba(255, 255, 255, .13); color: hsl(var(--hue, 240) 75% 84%); }
-.badge-group { display: flex; gap: 6px; position: relative; z-index: 3; }
+html[data-theme="dark"] .badge {
+  background: hsl(var(--hue, 240) 30% 26%);
+  color: hsl(var(--hue, 240) 75% 84%);
+}
+.badge-group { display: flex; gap: 5px; }
 .game-badge {
-  padding: 4px 8px;
+  padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(20, 24, 40, .56);
-  color: #fff;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-soft);
   font-size: 11px; font-weight: 600; letter-spacing: .03em;
-  backdrop-filter: blur(4px);
+  white-space: nowrap;
 }
 
-.card-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 16px; }
-.card-title { margin: 0 0 8px; font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -.01em; }
+.card-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 16px; }
+.card-title { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -.01em; }
 .card-title a { transition: color .2s; }
 .card-title a:hover { color: var(--accent); }
 .card-summary {

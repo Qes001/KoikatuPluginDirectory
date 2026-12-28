@@ -5,14 +5,14 @@
 {{ $updated := $p.Params.updated | default ($p.Date.Format "2006-01-02") }}
 
 <article class="card" style="--hue:{{ $cat.hue }}">
-  <div class="card-cover">
-    <div class="cover-labels">
-      <span class="badge"><span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></span>
-      <div class="badge-group">{{ range $p.Params.games }}<span class="game-badge">{{ . }}</span>{{ end }}</div>
-    </div>
-  </div>
   <div class="card-body">
-    <h2 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    <div class="card-head">
+      <h2 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+      <div class="card-labels">
+        <span class="badge"><span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></span>
+        <div class="badge-group">{{ range $p.Params.games }}<span class="game-badge">{{ . }}</span>{{ end }}</div>
+      </div>
+    </div>
     <p class="card-summary">{{ $summary }}</p>
     {{ with $p.Params.highlights }}
     <ul class="card-highlights">{{ range first 3 . }}{{ with . }}<li>{{ . }}</li>{{ end }}{{ end }}</ul>
