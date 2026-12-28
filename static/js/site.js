@@ -64,6 +64,8 @@
       sortOldest: '时间正向（旧→新）',
       emptyTitle: '没有找到匹配的插件',
       emptyDesc: '换个关键词，或清除搜索框试试。',
+      emptyCategoryTitle: '该分类暂无插件',
+      emptyCategoryDesc: '可以先看看全部分类，或稍后再来。',
       backToDirectory: '返回插件目录',
       version: '版本',
       author: '作者',
@@ -112,6 +114,8 @@
       sortOldest: 'Oldest first',
       emptyTitle: 'No matching plugins',
       emptyDesc: 'Try another keyword or clear the search box.',
+      emptyCategoryTitle: 'No plugins in this category yet',
+      emptyCategoryDesc: 'Browse all categories or check back later.',
       backToDirectory: 'Back to directory',
       version: 'Version',
       author: 'Author',
@@ -179,9 +183,11 @@
     currentPage = Math.min(Math.max(1, currentPage), totalPages);
     const slice = matched.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
+    const emptyKey = !q && activeCategory ? 'emptyCategory' : 'empty';
     grid.innerHTML = slice.length
       ? slice.map(function (item) { return item.card; }).join('')
-      : '<div class="empty-state"><div class="empty-icon">🔍</div><h2 data-i18n="emptyTitle"></h2><p data-i18n="emptyDesc"></p></div>';
+      : '<div class="empty-state"><div class="empty-icon">' + (emptyKey === 'emptyCategory' ? '📦' : '🔍') + '</div>' +
+        '<h2 data-i18n="' + emptyKey + 'Title"></h2><p data-i18n="' + emptyKey + 'Desc"></p></div>';
     paginationSlot.innerHTML = paginationHtml(currentPage, totalPages);
     if (resultBar) {
       resultBar.removeAttribute('data-i18n');

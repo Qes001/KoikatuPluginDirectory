@@ -344,6 +344,7 @@ html[data-lang="en"] .lang-zh { opacity: .45; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
+.plugin-grid .empty-state { grid-column: 1 / -1; }
 .lang-pulse .card { animation: fadeUp .4s var(--ease) both; }
 
 .card {
