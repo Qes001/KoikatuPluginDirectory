@@ -437,6 +437,23 @@ html[data-theme="dark"] .badge { background: rgba(255, 255, 255, .13); color: hs
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.card-highlights {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+.card-highlights li { position: relative; padding-left: 13px; margin: 3px 0; }
+.card-highlights li::before {
+  content: "";
+  position: absolute; left: 0; top: .65em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
 .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
 .tag {
   padding: 2px 8px;
@@ -573,6 +590,40 @@ html[data-theme="dark"] .badge { background: rgba(255, 255, 255, .13); color: hs
 .btn-primary:hover::after { transform: translateX(130%); }
 .btn-primary:hover { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; }
 
+.release-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 20px;
+  margin: 0 0 28px;
+  animation: fadeUp .55s .1s var(--ease) both;
+}
+.release-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.release-badge {
+  padding: 3px 9px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff; font-size: 11px; font-weight: 700;
+}
+.release-header strong { font-size: 14px; color: var(--text); }
+.release-hint { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+.release-list { display: flex; flex-direction: column; gap: 8px; }
+.release-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.release-file { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.release-file strong { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--text); word-break: break-all; }
+.release-label { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.release-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-sm { min-height: 32px; padding: 0 12px; font-size: 12px; border-radius: 8px; }
+.btn-speed { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); color: var(--accent); background: var(--accent-soft); }
+.btn-speed:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-speed svg { width: 14px; height: 14px; }
+
 .post-card {
   position: relative;
   border: 1px solid var(--border);
@@ -620,12 +671,16 @@ html[data-theme="dark"] .badge { background: rgba(255, 255, 255, .13); color: hs
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: .88em;
 }
-.prose pre {
+.prose pre, .prose .highlight pre {
   margin: 0 0 18px; padding: 16px 18px;
   border: 1px solid var(--border); border-radius: 10px;
-  background: var(--surface-2); overflow-x: auto; line-height: 1.6;
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  overflow-x: auto; line-height: 1.6;
 }
-.prose pre code { padding: 0; background: none; color: var(--text); font-size: 13px; }
+.prose pre code, .prose .highlight pre code {
+  padding: 0; background: none !important; color: var(--text) !important; font-size: 13px;
+}
 .prose img { max-width: 100%; height: auto; border-radius: 10px; margin: 8px 0; }
 .prose table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14px; display: block; overflow-x: auto; }
 .prose th, .prose td { padding: 9px 12px; border: 1px solid var(--border); text-align: left; }
@@ -668,6 +723,8 @@ html[data-theme="dark"] .badge { background: rgba(255, 255, 255, .13); color: hs
   .plugin-grid, .related-grid { grid-template-columns: 1fr; gap: 14px; }
   .post-header h1 { font-size: 27px; }
   .post-card { padding: 22px 20px; }
+  .release-panel { padding: 14px 14px; }
+  .release-hint { margin-left: 0; }
   .category-menu { left: 0; right: auto; transform-origin: top left; }
 }
 

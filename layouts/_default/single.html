@@ -16,11 +16,11 @@
 {{ $related = first 2 $related }}
 
 <article class="detail">
-  <a class="back-link" href="{{ "/" | relURL }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> <span data-i18n="backToDirectory">返回插件目录</span></a>
+  <a class="back-link" href="{{ site.BaseURL }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> <span data-i18n="backToDirectory">返回插件目录</span></a>
 
   <header class="post-header">
     <div class="post-kicker">
-      <a class="post-category" href="{{ (printf "/categories/%s/" $catID) | relURL }}">{{ $cat.icon }} <span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></a>
+      <a class="post-category" href="{{ printf "%scategories/%s/" site.BaseURL $catID }}">{{ $cat.icon }} <span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></a>
       {{ range .Params.games }}<span class="game-badge">{{ . }}</span>{{ end }}
     </div>
     <h1>{{ .Title }}</h1>
@@ -45,6 +45,34 @@
       <a class="btn" href="{{ . }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1-1"/></svg> <span data-i18n="projectPage">项目主页</span></a>
     {{ end }}{{ end }}
   </div>
+  {{ end }}
+
+  {{ $proxy := .Params.proxyPrefix | default "https://gh-proxy.org/" }}
+  {{ $latest := .Params.latestVersion | default (.Params.version | default "") }}
+  {{ with .Params.files }}
+  <section class="release-panel">
+    <div class="release-header">
+      <span class="release-badge" data-i18n="latestRelease">最新版本</span>
+      {{ with $latest }}<strong>{{ . }}</strong>{{ end }}
+      <span class="release-hint" data-i18n="releaseHint">文章创建时记录的版本文件</span>
+    </div>
+    <div class="release-list">
+      {{ range . }}
+      {{ $url := .url }}
+      {{ $proxyUrl := printf "%s%s" $proxy $url }}
+      <div class="release-row">
+        <div class="release-file">
+          <strong>{{ .name }}</strong>
+          {{ with .label }}<span class="release-label">{{ . }}</span>{{ end }}
+        </div>
+        <div class="release-buttons">
+          <a class="btn btn-sm" href="{{ $url }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> <span data-i18n="directDownload">直接下载</span></a>
+          <a class="btn btn-speed btn-sm" href="{{ $proxyUrl }}" target="_blank" rel="noopener noreferrer" title="gh-proxy.org 国内加速"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg> <span data-i18n="proxyDownload">加速下载</span></a>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </section>
   {{ end }}
 
   <div class="post-card"><div class="prose">{{ .Content }}</div></div>

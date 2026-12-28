@@ -15,6 +15,9 @@
   <div class="card-body">
     <h2 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
     <p class="card-summary">{{ $summary }}</p>
+    {{ with $p.Params.highlights }}
+    <ul class="card-highlights">{{ range first 3 . }}{{ with . }}<li>{{ . }}</li>{{ end }}{{ end }}</ul>
+    {{ end }}
     <div class="card-tags">{{ with $p.Params.tags }}{{ range first 4 . }}<span class="tag">{{ . }}</span>{{ end }}{{ end }}</div>
     <div class="card-footer">
       <div class="card-meta"><span>v{{ $p.Params.version | default "—" }}</span><span>{{ $updated }}</span></div>

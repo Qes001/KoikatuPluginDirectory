@@ -22,7 +22,7 @@
 <div class="result-bar">
   <span data-i18n="resultCount" data-count="{{ $total }}">共找到 <strong>{{ $total }}</strong> 个插件</span>
   {{ if $catID }}
-    <a class="clear-filters" href="{{ "/" | relURL }}" data-i18n="viewAll">查看全部分类</a>
+    <a class="clear-filters" href="{{ site.BaseURL }}" data-i18n="viewAll">查看全部分类</a>
   {{ end }}
 </div>
 
@@ -32,7 +32,7 @@
 
 <div id="paginationSlot">{{ partial "pagination.html" . }}</div>
 
-{{ $homeURL := "/" | relURL }}
+{{ $homeURL := site.BaseURL }}
 {{ $indexItems := slice }}
 {{ range site.RegularPages }}
 {{- $cid := partial "plugin-category.html" . -}}

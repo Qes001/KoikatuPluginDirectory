@@ -69,6 +69,10 @@
       platforms: '支持',
       download: '下载插件',
       projectPage: '项目主页',
+      latestRelease: '最新版本',
+      releaseHint: '文章创建时记录的版本文件',
+      directDownload: '直接下载',
+      proxyDownload: '加速下载',
       relatedPlugins: '相关插件'
     },
     en: {
@@ -109,6 +113,10 @@
       platforms: 'Platforms',
       download: 'Download',
       projectPage: 'Project page',
+      latestRelease: 'Latest release',
+      releaseHint: 'Files recorded when this page was created',
+      directDownload: 'Direct download',
+      proxyDownload: 'Fast mirror',
       relatedPlugins: 'Related plugins'
     }
   };
