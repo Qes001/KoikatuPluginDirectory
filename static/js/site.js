@@ -186,8 +186,7 @@
     const emptyKey = !q && activeCategory ? 'emptyCategory' : 'empty';
     grid.innerHTML = slice.length
       ? slice.map(function (item) { return item.card; }).join('')
-      : '<div class="empty-state"><div class="empty-icon">' + (emptyKey === 'emptyCategory' ? '📦' : '🔍') + '</div>' +
-        '<h2 data-i18n="' + emptyKey + 'Title"></h2><p data-i18n="' + emptyKey + 'Desc"></p></div>';
+      : '<div class="empty-state"><h2 data-i18n="' + emptyKey + 'Title"></h2><p data-i18n="' + emptyKey + 'Desc"></p></div>';
     paginationSlot.innerHTML = paginationHtml(currentPage, totalPages);
     if (resultBar) {
       resultBar.removeAttribute('data-i18n');

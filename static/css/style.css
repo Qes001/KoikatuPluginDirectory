@@ -381,7 +381,7 @@ html[data-lang="en"] .lang-zh { opacity: .45; }
   padding: 14px 16px;
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-end;
   overflow: hidden;
   background: linear-gradient(135deg, hsl(var(--hue, 240) 78% 92%), hsl(calc(var(--hue, 240) + 32) 72% 83%));
 }
@@ -408,18 +408,12 @@ html[data-theme="dark"] .card-cover {
 }
 html[data-theme="dark"] .card-cover::after { background: rgba(255, 255, 255, .05); }
 .card:hover .card-cover::after { transform: scale(1.15); }
-.card-icon {
-  position: absolute;
-  right: 18px; bottom: -12px;
-  font-size: 74px;
-  line-height: 1;
-  opacity: .38;
-  z-index: 2;
-  user-select: none;
-  animation: floatIcon 5.5s ease-in-out infinite;
-  transition: opacity .3s, transform .3s var(--ease);
+.cover-labels {
+  position: relative; z-index: 3;
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: 6px; flex-wrap: wrap;
+  max-width: 100%;
 }
-.card:hover .card-icon { opacity: .62; transform: scale(1.14); }
 .badge {
   position: relative; z-index: 3;
   display: inline-flex; align-items: center; gap: 3px;
@@ -539,8 +533,7 @@ html[data-theme="dark"] .badge { background: rgba(255, 255, 255, .13); color: hs
   background: var(--surface);
   animation: fadeUp .4s var(--ease) both;
 }
-.empty-state .empty-icon { font-size: 38px; animation: floatIcon 4s ease-in-out infinite; }
-.empty-state h2 { margin: 12px 0 6px; font-size: 18px; }
+.empty-state h2 { margin: 0 0 6px; font-size: 18px; }
 .empty-state p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
 
 /* ---------- Detail (blog post) ---------- */

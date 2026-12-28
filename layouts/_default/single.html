@@ -20,7 +20,7 @@
 
   <header class="post-header">
     <div class="post-kicker">
-      <a class="post-category" href="{{ printf "%scategories/%s/" site.BaseURL $catID }}">{{ $cat.icon }} <span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></a>
+      <a class="post-category" href="{{ printf "%scategories/%s/" site.BaseURL $catID }}"><span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></a>
       {{ range .Params.games }}<span class="game-badge">{{ . }}</span>{{ end }}
     </div>
     <h1>{{ .Title }}</h1>

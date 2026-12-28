@@ -1,16 +1,15 @@
 {{ $p := . }}
 {{ $catID := partial "plugin-category.html" $p }}
 {{ $cat := partial "category-meta.html" $catID }}
-{{ $icon := $cat.icon }}
-{{ with $p.Params.icon }}{{ $icon = . }}{{ end }}
 {{ $summary := $p.Params.summary | default $p.Summary }}
 {{ $updated := $p.Params.updated | default ($p.Date.Format "2006-01-02") }}
 
 <article class="card" style="--hue:{{ $cat.hue }}">
   <div class="card-cover">
-    <span class="badge">{{ $cat.icon }} <span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></span>
-    <div class="badge-group">{{ range $p.Params.games }}<span class="game-badge">{{ . }}</span>{{ end }}</div>
-    <span class="card-icon" aria-hidden="true">{{ $icon }}</span>
+    <div class="cover-labels">
+      <span class="badge"><span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></span>
+      <div class="badge-group">{{ range $p.Params.games }}<span class="game-badge">{{ . }}</span>{{ end }}</div>
+    </div>
   </div>
   <div class="card-body">
     <h2 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>

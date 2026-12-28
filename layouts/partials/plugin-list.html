@@ -9,7 +9,7 @@
     <p data-i18n="homeIntro" data-count="{{ $total }}">收录 {{ $total }} 个插件 · 按分类浏览、搜索或查看详细说明</p>
   {{ else if $catID }}
     {{ $cat := partial "category-meta.html" $catID }}
-    <h1>{{ $cat.icon }} <span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></h1>
+    <h1><span data-zh="{{ $cat.name }}" data-en="{{ $cat.nameEn }}">{{ $cat.name }}</span></h1>
     <p data-i18n="categoryIntro" data-count="{{ $total }}">该分类下共 {{ $total }} 个插件</p>
   {{ else }}
     <h1>{{ .Title }}</h1>
@@ -33,7 +33,7 @@
 
 <div class="plugin-grid" id="pluginGrid">
   {{ if eq $total 0 }}
-  <div class="empty-state"><div class="empty-icon">📦</div><h2 data-i18n="emptyCategoryTitle">该分类暂无插件</h2><p data-i18n="emptyCategoryDesc">可以先看看全部分类，或稍后再来。</p></div>
+  <div class="empty-state"><h2 data-i18n="emptyCategoryTitle">该分类暂无插件</h2><p data-i18n="emptyCategoryDesc">可以先看看全部分类，或稍后再来。</p></div>
   {{ else }}
   {{ range $pages }}{{ partial "card.html" . }}{{ end }}
   {{ end }}
