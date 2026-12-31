@@ -20,6 +20,9 @@ files:
   - name: "KoikatsuStudioSoftBody.dll"
     label: "改版单 DLL"
     url: "https://github.com/Qes001/KoikatuPluginDirectory/releases/download/v0.4.13-mod/KoikatsuStudioSoftBody.dll"
+  - name: "KoikatsuStudioSoftBodyChinese.dll"
+    label: "汉化补丁（可选）"
+    url: "https://github.com/Qes001/KoikatuPluginDirectory/releases/download/v0.4.13-mod/KoikatsuStudioSoftBodyChinese.dll"
 highlights:
   - "为 CharaStudio 增加乳房、臀部与大腿软体物理"
   - "裙子与连衣裙可按布料效果垂落、贴身和受碰撞"
@@ -56,7 +59,9 @@ Studio Soft Body 为 Koikatu CharaStudio 增加实时软体物理。角色的乳
 
 除原版 ZIP 发行包外，另提供基于 0.4.13 源码重新编译的 `KoikatsuStudioSoftBody.dll`（改版单 DLL），只包含插件本体，放在 `BepInEx\plugins\StudioSoftBody\` 即可。
 
-改版与原版使用相同的插件 GUID，**不能同时安装**，二者二选一；安装改版前请先移除原版 DLL。详细说明见目录中的「Studio Soft Body 改版」条目。
+改版与原版使用相同的插件 GUID，**不能同时安装**，二者二选一；安装改版前请先移除原版 DLL。
+
+另有可选汉化补丁 `KoikatsuStudioSoftBodyChinese.dll`（v1.0.1），把面板英文替换为简体中文，放入 `BepInEx\plugins\` 即可，可与原版或改版主插件搭配使用；中文显示依赖游戏已有的中文环境，补丁不替换字体。详细说明见目录中的「Studio Soft Body 改版」条目。
 
 ## 使用
 

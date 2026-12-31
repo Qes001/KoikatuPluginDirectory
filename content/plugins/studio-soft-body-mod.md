@@ -15,34 +15,40 @@ source: "https://github.com/yuricorga/StudioSoftBody"
 proxyPrefix: "https://gh-proxy.org/"
 files:
   - name: "KoikatsuStudioSoftBody.dll"
-    label: "改版单文件"
+    label: "主插件 · 改版单 DLL"
     url: "https://github.com/Qes001/KoikatuPluginDirectory/releases/download/v0.4.13-mod/KoikatsuStudioSoftBody.dll"
+  - name: "KoikatsuStudioSoftBodyChinese.dll"
+    label: "汉化补丁（可选）"
+    url: "https://github.com/Qes001/KoikatuPluginDirectory/releases/download/v0.4.13-mod/KoikatsuStudioSoftBodyChinese.dll"
 highlights:
   - "基于 Studio Soft Body 0.4.13 源码重新编译的独立 DLL"
-  - "仅提供单个 DLL，不含原版 ZIP 与说明文件"
+  - "附可选汉化 companion DLL，面板文本改为简体中文"
   - "与原版条目分开收录，安装时与原版二选一"
-summary: "Studio Soft Body 0.4.13 改版单 DLL 分发，与原版条目分开收录，安装时替换原版插件。"
+summary: "Studio Soft Body 0.4.13 改版 DLL 分发，附可选简体中文汉化补丁，与原版条目分开收录。"
 ---
 
 ## 简介
 
-本条目收录的是基于 [yuricorga/StudioSoftBody](https://github.com/yuricorga/StudioSoftBody) 0.4.13 源码重新编译的改版 DLL，只提供 `KoikatsuStudioSoftBody.dll` 一个文件，与原版 ZIP 发行包分开收录。功能与原版 0.4.13 一致：为 Koikatu CharaStudio 的角色增加乳房、臀部和大腿软体物理，以及裙子与连衣裙的布料垂落和碰撞效果。
+本条目收录的是基于 [yuricorga/StudioSoftBody](https://github.com/yuricorga/StudioSoftBody) 0.4.13 源码重新编译的改版 DLL，只提供插件 DLL，与原版 ZIP 发行包分开收录。功能与原版 0.4.13 一致：为 Koikatu CharaStudio 的角色增加乳房、臀部和大腿软体物理，以及裙子与连衣裙的布料垂落和碰撞效果。
+
+另附可选的汉化 companion 插件 `KoikatsuStudioSoftBodyChinese.dll`（v1.0.1），运行时把 Studio Soft Body 面板的英文文本替换为简体中文，不修改主插件 DLL 与游戏字体。
 
 原版发行包与详细说明见目录中的「Studio Soft Body」条目。
 
 ## 与原版的关系
 
 - 改版与原版使用相同的 BepInEx 插件 GUID（`org.codex.koikatsu.studiosoftbody`）及 DLL 文件名，**不能同时安装**，只能二选一。
-- 本发行版只包含插件 DLL，不含原版 ZIP 内附带的说明文件。
+- 本发行版只包含插件 DLL（主插件及可选汉化 DLL），不含原版 ZIP 内附带的说明文件。
 - 仅适用于 Koikatu（KK）的 CharaStudio，不在主游戏与 Maker 中运行。
-- 上游项目自带的中文汉化 companion 插件不包含在本 DLL 内。
+- 汉化补丁是独立 companion 插件（GUID `org.codex.koikatsu.studiosoftbody.zh`），与主插件分开安装，也可搭配原版主插件使用；中文显示依赖游戏已有的中文环境（如 KK_Chinese / XUnity.AutoTranslator），本补丁不替换字体。
 
 ## 安装
 
 1. 关闭 CharaStudio。
-2. 下载 `KoikatsuStudioSoftBody.dll`。
+2. 下载 `KoikatsuStudioSoftBody.dll`；需要中文面板时再下载 `KoikatsuStudioSoftBodyChinese.dll`。
 3. 如果已经安装过原版 Studio Soft Body，先移除原版 `BepInEx\plugins\StudioSoftBody\` 下的 `KoikatsuStudioSoftBody.dll`，避免两个 DLL 同时加载。
-4. 将本 DLL 放入 `<游戏根目录>\BepInEx\plugins\StudioSoftBody\`，重新启动 CharaStudio。
+4. 将主插件放入 `<游戏根目录>\BepInEx\plugins\StudioSoftBody\`。
+5. 如使用汉化补丁，将 `KoikatsuStudioSoftBodyChinese.dll` 放入 `<游戏根目录>\BepInEx\plugins\`（与主插件同在 plugins 目录下，无需放进 StudioSoftBody 子目录），重新启动 CharaStudio。
 
 > 安装前建议备份现有 BepInEx 文件。
 
