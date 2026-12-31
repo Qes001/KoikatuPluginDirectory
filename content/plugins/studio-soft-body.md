@@ -2,7 +2,7 @@
 title: "Studio Soft Body"
 subtitle: "Koikatu CharaStudio 软体物理与裙摆插件"
 date: 2026-01-01
-updated: 2026-12-23
+updated: 2026-12-31
 categories: ["studio"]
 tags: ["BepInEx", "CharaStudio", "软体物理", "裙摆", "KK"]
 icon: "🫧"
@@ -17,6 +17,9 @@ files:
   - name: "StudioSoftBody-0.4.13-prototype.zip"
     label: "原型测试版"
     url: "https://github.com/yuricorga/StudioSoftBody/releases/download/v0.4.13/StudioSoftBody-0.4.13-prototype.zip"
+  - name: "KoikatsuStudioSoftBody.dll"
+    label: "改版单 DLL"
+    url: "https://github.com/Qes001/KoikatuPluginDirectory/releases/download/v0.4.13-mod/KoikatsuStudioSoftBody.dll"
 highlights:
   - "为 CharaStudio 增加乳房、臀部与大腿软体物理"
   - "裙子与连衣裙可按布料效果垂落、贴身和受碰撞"
@@ -48,6 +51,12 @@ Studio Soft Body 为 Koikatu CharaStudio 增加实时软体物理。角色的乳
 4. 选择“覆盖”已有文件，重新启动 CharaStudio。
 
 > 安装前建议备份现有 BepInEx 文件。更新插件时，原有设置和绘制地图会尽量保留。
+
+## 改版单 DLL 下载
+
+除原版 ZIP 发行包外，另提供基于 0.4.13 源码重新编译的 `KoikatsuStudioSoftBody.dll`（改版单 DLL），只包含插件本体，放在 `BepInEx\plugins\StudioSoftBody\` 即可。
+
+改版与原版使用相同的插件 GUID，**不能同时安装**，二者二选一；安装改版前请先移除原版 DLL。详细说明见目录中的「Studio Soft Body 改版」条目。
 
 ## 使用
 
